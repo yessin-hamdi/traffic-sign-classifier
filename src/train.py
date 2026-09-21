@@ -11,7 +11,7 @@ if __name__ == '__main__':
     print(f'Using device: {device}')
 
     model = TrafficSignCNN().to(device)
-    criterion = nn.CrossEntropyLoss()
+    criterion = nn.CrossEntropyLoss()  # unweighted -- isolating BatchNorm only
     optimizer = optim.Adam(model.parameters(), lr=0.001)
 
     num_epochs = 80
@@ -52,8 +52,8 @@ if __name__ == '__main__':
         if test_accuracy > best_accuracy:
             best_accuracy = test_accuracy
             patience_counter = 0
-            torch.save(model.state_dict(), 'models/best_model.pth')
-            print(f'  New best: {best_accuracy:.2f}% -- checkpoint saved to models/best_model.pth')
+            torch.save(model.state_dict(), 'models/best_model_v4_bn_only.pth')
+            print(f'  New best: {best_accuracy:.2f}% -- checkpoint saved to models/best_model_v4_bn_only.pth')
         else:
             patience_counter += 1
             print(f'  No improvement. Patience: {patience_counter}/{patience}')
