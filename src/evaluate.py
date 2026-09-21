@@ -2,14 +2,14 @@ import torch
 from sklearn.metrics import confusion_matrix, classification_report
 import matplotlib.pyplot as plt
 
-from dataset import test_loader
+from dataset import test_loader, train_loader
 from model import TrafficSignCNN
 
 if __name__ == '__main__':
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
     model = TrafficSignCNN().to(device)
-    model.load_state_dict(torch.load('models/V3_91.91.pth', map_location=device))
+    model.load_state_dict(torch.load('models/best_model_v4_bn_only.pth', map_location=device))
     model.eval()
 
     all_preds = []
@@ -28,7 +28,7 @@ if __name__ == '__main__':
     plt.figure(figsize=(12, 10))
     plt.imshow(cm, cmap='Blues')
     plt.colorbar()
-    plt.title('Confusion Matrix - Traffic Sign Classifier (v3)')
+    plt.title('Confusion Matrix - Traffic Sign Classifier (v4, BatchNorm)')
     plt.xlabel('Predicted class')
     plt.ylabel('True class')
     plt.tight_layout()
@@ -60,16 +60,31 @@ if __name__ == '__main__':
     print(f"Macro avg F1:     {report['macro avg']['f1-score']:.4f}")
     print(f"Weighted avg F1:  {report['weighted avg']['f1-score']:.4f}")
 
-    # --- Chasing the class-0 lead: what are the weakest classes actually
-    # getting confused with? ---
     print('\nTop confusions for the 5 weakest classes:')
     worst_classes = [m['class'] for m in class_metrics[:5]]
     for cls in worst_classes:
         row = cm[cls].copy()
         true_positives = row[cls]
-        row[cls] = 0  # exclude the diagonal (correct predictions) from the ranking
-        top_confusions = row.argsort()[::-1][:3]  # top 3 highest remaining counts
+        row[cls] = 0
+        top_confusions = row.argsort()[::-1][:3]
         print(f'\nClass {cls} (correctly predicted {true_positives} times):')
         for conf_cls in top_confusions:
             if row[conf_cls] > 0:
                 print(f'  -> predicted as class {conf_cls}: {row[conf_cls]} times')
+
+    # --- Train/test gap: same model, evaluated on training data too ---
+    train_correct = 0
+    train_total = 0
+    with torch.no_grad():
+        for images, labels in train_loader:
+            images, labels = images.to(device), labels.to(device)
+            outputs = model(images)
+            _, predicted = torch.max(outputs, 1)
+            train_correct += (predicted == labels).sum().item()
+            train_total += labels.size(0)
+
+    train_accuracy = 100 * train_correct / train_total
+    test_accuracy = 100 * sum(p == l for p, l in zip(all_preds, all_labels)) / len(all_labels)
+    print(f'\nTrain accuracy: {train_accuracy:.2f}%')
+    print(f'Test accuracy:  {test_accuracy:.2f}%')
+    print(f'Train/test gap: {train_accuracy - test_accuracy:.2f} points')
