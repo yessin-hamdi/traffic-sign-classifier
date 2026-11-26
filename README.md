@@ -11,13 +11,18 @@ Regularized CNN with data augmentation, dropout, batch normalization, and early 
 [German Traffic Sign Recognition Benchmark (GTSRB)](https://benchmark.ini.rub.de/) — 43 traffic sign classes, ~26,600 training images / 12,630 test images, real photographs (varying lighting, angle, blur). Images resized to 32×32 RGB. Note: classes are imbalanced (150–1,500 images per class).
 
 ## Setup
-
 ```bash
 git clone https://github.com/yessin-hamdi/traffic-sign-classifier.git
 cd traffic-sign-classifier
+
 python -m venv venv
-source venv/Scripts/activate    # Windows Git Bash
+source venv/bin/activate        # Linux/macOS
+# source venv/Scripts/activate  # Windows (Git Bash)
+
+# Install PyTorch for your machine first (CPU or your CUDA version):
+# see https://pytorch.org/get-started/locally/
 pip install -r requirements.txt
+```
 ```
 
 ## Usage
