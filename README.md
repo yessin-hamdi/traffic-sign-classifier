@@ -1,6 +1,7 @@
 # Traffic Sign Classifier (GTSRB) — ADAS Perception Project
 
 A CNN-based traffic sign classifier, built from the ground up to learn computer vision and deep learning fundamentals for automotive perception / ADAS applications. This project complements [Racing Line Optimizer](https://github.com/yessin-hamdi/racing-line-optimizer) (mathematics, optimization, algorithms) by covering the AI / computer vision side of an automotive-AI portfolio.
+![Sample GTSRB training images (32×32, with augmentation)](assets/sample_images.png)
 
 ## Status: Complete (v4 — final)
 
@@ -55,6 +56,7 @@ Full analysis and charts: [`notebooks/02_training_results.ipynb`](notebooks/02_t
 ## Limitations
 
 - The imbalance between training images per class (150 to 1,500) leaves a gap between the macro F1 (0.926) and weighted F1 (0.947), even after regularization. Notably, adding batch normalization improved both numbers by a similar amount, confirming it improves training quality broadly rather than specifically correcting for class imbalance.
+![Confusion matrix on the test set](confusion_matrix.png)
 - Errors concentrate in explainable visual clusters rather than random noise — most persistently, a cluster of red-triangle warning signs (right-of-way, general caution, pedestrians, ice/snow, dangerous curves) that share the same shape and color, differing only in a small internal pictogram. This cluster persisted across model versions (v3 and v4), even as the specific "default guess" class within it shifted — strong evidence this is a genuine resolution limitation (32×32 input) rather than an artifact of one training run.
 - The speed-limit digit confusion (adjacent km/h values) observed in v3 also reflects this same fine-detail limitation.
 - This model was only trained and tested on GTSRB images — real-world robustness (occlusion, night driving, adverse weather, non-German signage) is untested.
