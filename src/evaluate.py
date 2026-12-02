@@ -2,14 +2,14 @@ import torch
 from sklearn.metrics import confusion_matrix, classification_report
 import matplotlib.pyplot as plt
 
-from dataset import test_loader, train_loader
+from dataset import test_loader, train_eval_loader
 from model import TrafficSignCNN
 
 if __name__ == '__main__':
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
     model = TrafficSignCNN().to(device)
-    model.load_state_dict(torch.load('models/best_model_v4_bn_only.pth', map_location=device))
+    model.load_state_dict(torch.load('models/best_model_v5_val.pth', map_location=device))
     model.eval()
 
     all_preds = []
@@ -28,7 +28,7 @@ if __name__ == '__main__':
     plt.figure(figsize=(12, 10))
     plt.imshow(cm, cmap='Blues')
     plt.colorbar()
-    plt.title('Confusion Matrix - Traffic Sign Classifier (v4, BatchNorm)')
+    plt.title('Confusion Matrix - Traffic Sign Classifier (v5, val-based selection)')
     plt.xlabel('Predicted class')
     plt.ylabel('True class')
     plt.tight_layout()
@@ -72,11 +72,11 @@ if __name__ == '__main__':
             if row[conf_cls] > 0:
                 print(f'  -> predicted as class {conf_cls}: {row[conf_cls]} times')
 
-    # --- Train/test gap: same model, evaluated on training data too ---
+    # --- Train/test gap: same model, evaluated on the clean (non-augmented) training split ---
     train_correct = 0
     train_total = 0
     with torch.no_grad():
-        for images, labels in train_loader:
+        for images, labels in train_eval_loader:
             images, labels = images.to(device), labels.to(device)
             outputs = model(images)
             _, predicted = torch.max(outputs, 1)

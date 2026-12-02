@@ -1,0 +1,49 @@
+$ python src/evaluate.py
+Saved confusion_matrix.png
+
+Worst 10 classes by recall:
+ Class  Precision   Recall       F1  Support
+     0      1.000    0.167    0.286       60
+    19      0.440    0.367    0.400       60
+    30      0.791    0.480    0.598      150
+    27      0.886    0.517    0.653       60
+    20      0.505    0.522    0.514       90
+    21      0.922    0.522    0.667       90
+    39      0.968    0.667    0.789       90
+    22      0.938    0.750    0.833      120
+     8      0.859    0.760    0.807      450
+     5      0.823    0.767    0.794      630
+
+Overall accuracy: 0.8971
+Macro avg F1:     0.8439
+Weighted avg F1:  0.8945
+
+Top confusions for the 5 weakest classes:
+
+Class 0 (correctly predicted 10 times):
+  -> predicted as class 4: 32 times
+  -> predicted as class 2: 11 times
+  -> predicted as class 1: 7 times
+
+Class 19 (correctly predicted 22 times):
+  -> predicted as class 31: 30 times
+  -> predicted as class 23: 6 times
+  -> predicted as class 18: 1 times
+
+Class 30 (correctly predicted 72 times):
+  -> predicted as class 29: 29 times
+  -> predicted as class 20: 24 times
+  -> predicted as class 31: 10 times
+
+Class 27 (correctly predicted 31 times):
+  -> predicted as class 11: 28 times
+  -> predicted as class 20: 1 times
+
+Class 20 (correctly predicted 47 times):
+  -> predicted as class 23: 18 times
+  -> predicted as class 25: 10 times
+  -> predicted as class 22: 5 times
+
+Train accuracy: 98.05%
+Test accuracy:  89.71%
+Train/test gap: 8.33 points
