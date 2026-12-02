@@ -1,15 +1,24 @@
+import argparse
+
 import torch
 from sklearn.metrics import confusion_matrix, classification_report
 import matplotlib.pyplot as plt
 
-from dataset import test_loader, train_eval_loader
+from dataset import test_loader, train_eval_loader, full_train_eval_loader
 from model import TrafficSignCNN
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--checkpoint', default='models/best_model_v5_val.pth')
+    parser.add_argument('--name', default='v5', help='used in the plot title and file name')
+    parser.add_argument('--full', action='store_true',
+                        help='model was trained on train+val: measure train accuracy on all training images')
+    args = parser.parse_args()
+
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
     model = TrafficSignCNN().to(device)
-    model.load_state_dict(torch.load('models/best_model_v5_val.pth', map_location=device))
+    model.load_state_dict(torch.load(args.checkpoint, map_location=device))
     model.eval()
 
     all_preds = []
@@ -28,12 +37,12 @@ if __name__ == '__main__':
     plt.figure(figsize=(12, 10))
     plt.imshow(cm, cmap='Blues')
     plt.colorbar()
-    plt.title('Confusion Matrix - Traffic Sign Classifier (v5, val-based selection)')
+    plt.title(f'Confusion Matrix - Traffic Sign Classifier ({args.name})')
     plt.xlabel('Predicted class')
     plt.ylabel('True class')
     plt.tight_layout()
-    plt.savefig('confusion_matrix.png', dpi=150)
-    print('Saved confusion_matrix.png')
+    plt.savefig(f'confusion_matrix_{args.name}.png', dpi=150)
+    print(f'Saved confusion_matrix_{args.name}.png')
 
     report = classification_report(all_labels, all_preds, output_dict=True, zero_division=0)
 
@@ -76,7 +85,7 @@ if __name__ == '__main__':
     train_correct = 0
     train_total = 0
     with torch.no_grad():
-        for images, labels in train_eval_loader:
+        for images, labels in (full_train_eval_loader if args.full else train_eval_loader):
             images, labels = images.to(device), labels.to(device)
             outputs = model(images)
             _, predicted = torch.max(outputs, 1)

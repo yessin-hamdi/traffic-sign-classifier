@@ -50,6 +50,10 @@ val_loader = DataLoader(val_data, batch_size=32, shuffle=False, num_workers=4)
 train_eval_loader = DataLoader(train_eval_data, batch_size=32, shuffle=False, num_workers=4)
 test_loader = DataLoader(test_data, batch_size=32, shuffle=False, num_workers=4)
 
+# Full training folder (train + val, all 888 tracks) -- for the final retrain once the epoch count is fixed
+full_train_loader = DataLoader(train_full_aug, batch_size=32, shuffle=True, num_workers=4)
+full_train_eval_loader = DataLoader(train_full_clean, batch_size=32, shuffle=False, num_workers=4)
+
 if __name__ == '__main__':
     # Both copies must list the images in the same order, or the indices would point to different images
     assert train_full_aug._samples == train_full_clean._samples
