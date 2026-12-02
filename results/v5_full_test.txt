@@ -1,0 +1,48 @@
+$ python src/evaluate.py --checkpoint models/model_v5_full.pth --name v5_full --full
+Saved confusion_matrix_v5_full.png
+
+Worst 10 classes by recall:
+ Class  Precision   Recall       F1  Support
+     0      1.000    0.367    0.537       60
+    41      1.000    0.533    0.696       60
+    21      0.982    0.622    0.762       90
+    32      0.755    0.667    0.708       60
+    30      0.658    0.707    0.682      150
+    18      0.959    0.713    0.818      390
+    24      0.986    0.756    0.855       90
+    27      0.412    0.783    0.540       60
+    22      0.990    0.792    0.880      120
+    23      0.924    0.807    0.861      150
+
+Overall accuracy: 0.9229
+Macro avg F1:     0.8914
+Weighted avg F1:  0.9226
+
+Top confusions for the 5 weakest classes:
+
+Class 0 (correctly predicted 22 times):
+  -> predicted as class 1: 24 times
+  -> predicted as class 4: 14 times
+
+Class 41 (correctly predicted 32 times):
+  -> predicted as class 9: 15 times
+  -> predicted as class 42: 12 times
+  -> predicted as class 13: 1 times
+
+Class 21 (correctly predicted 56 times):
+  -> predicted as class 1: 19 times
+  -> predicted as class 11: 11 times
+  -> predicted as class 31: 3 times
+
+Class 32 (correctly predicted 40 times):
+  -> predicted as class 6: 19 times
+  -> predicted as class 13: 1 times
+
+Class 30 (correctly predicted 106 times):
+  -> predicted as class 11: 21 times
+  -> predicted as class 20: 11 times
+  -> predicted as class 31: 6 times
+
+Train accuracy: 98.24%
+Test accuracy:  92.29%
+Train/test gap: 5.95 points
