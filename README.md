@@ -8,6 +8,8 @@ A CNN-based traffic sign classifier, built from the ground up to learn computer 
 
 Regularized CNN with data augmentation, dropout, batch normalization and early stopping — **92.29% test accuracy**, macro F1 0.891, 5.95-point train/test gap. The number of training epochs was chosen on a validation split grouped by GTSRB track, the model was then retrained on the full training set, and the test set was used only once, for the final evaluation. Earlier versions reported 94.73%, but that model was selected using the test set, so the figure was optimistic (see [Evaluation protocol](#evaluation-protocol)). Full evaluation completed (confusion matrix, per-class precision/recall/F1) with documented limitations and identified error clusters.
 
+**Technical report** (covers this classifier and the full detection pipeline): [English (PDF)](https://github.com/yessin-hamdi/sign-detection/blob/main/report/traffic_sign_report.pdf) · [Français (PDF)](https://github.com/yessin-hamdi/sign-detection/blob/main/report/rapport_panneaux_routiers.pdf)
+
 ## Dataset
 
 [German Traffic Sign Recognition Benchmark (GTSRB)](https://benchmark.ini.rub.de/) — 43 traffic sign classes, 26,640 training images / 12,630 test images, real photographs (varying lighting, angle, blur). Images resized to 32×32 RGB. Note: classes are imbalanced (150–1,500 images per class).
