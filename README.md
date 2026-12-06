@@ -10,6 +10,8 @@ Regularized CNN with data augmentation, dropout, batch normalization and early s
 
 **Technical report** (covers this classifier and the full detection pipeline): [English (PDF)](https://github.com/yessin-hamdi/sign-detection/blob/main/report/traffic_sign_report.pdf) · [Français (PDF)](https://github.com/yessin-hamdi/sign-detection/blob/main/report/rapport_panneaux_routiers.pdf)
 
+ · Demo video of the full pipeline: [YouTube](https://youtu.be/n62Rn03JEAs)
+
 ## Dataset
 
 [German Traffic Sign Recognition Benchmark (GTSRB)](https://benchmark.ini.rub.de/) — 43 traffic sign classes, 26,640 training images / 12,630 test images, real photographs (varying lighting, angle, blur). Images resized to 32×32 RGB. Note: classes are imbalanced (150–1,500 images per class).
